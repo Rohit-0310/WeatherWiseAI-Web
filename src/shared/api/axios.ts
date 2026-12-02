@@ -16,8 +16,10 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    // We can add global error toast here using Sonner if needed
-    console.error('API Error:', error?.response?.data || error.message);
+    // The Analyst handles generation failures inline and offers a retry.
+    if (error.config?.url !== '/AiSummary') {
+      console.error('API Error:', error?.response?.data || error.message);
+    }
     return Promise.reject(error);
   }
 );

@@ -70,6 +70,8 @@ export interface AstronomyResponse {
   moonIllumination: number;
 }
 export interface AiSummaryRequest {
+  feelsLike?: string;
+  aqi?: number;
   location: string;
   temperature: string;
   condition: string;
@@ -77,7 +79,16 @@ export interface AiSummaryRequest {
   wind: string;
   uvIndex: string;
 }
+export type OutfitCategory = 'upper' | 'full-body' | 'lower' | 'footwear' | 'outerwear' | 'accessory';
+
+export interface InsightDetails {
+  outfit?: { category: OutfitCategory; name: string; reason: string }[];
+  clothingTips?: string[];
+  activities?: { name: string; reason: string; setting: 'indoor' | 'outdoor'; timing?: string | null; indoorAlternative?: string | null }[];
+}
+
 export interface AiSummaryResponse {
+  details?: InsightDetails | null;
   summary: string;
   clothing: string;
   activity: string;
