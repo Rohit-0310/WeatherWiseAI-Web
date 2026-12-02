@@ -39,9 +39,11 @@ test('AI generation sends units and renders the three result fields', async ({ p
   });
   await page.goto('/ai-summary');
   await page.getByRole('button', { name: 'Generate Insight' }).click();
-  for (const message of ['Rain ahead', 'Raincoat', 'Read indoors']) {
-    await expect(page.getByText(message, { exact: true })).toBeVisible();
-  }
+  await expect(page.getByText('Rain ahead', { exact: true })).toBeVisible();
+  await expect(page.getByRole('tabpanel').getByRole('heading', { name: 'Raincoat' })).toBeVisible();
+  await expect(page.getByText('Read indoors', { exact: true })).toHaveCount(0);
+  await page.getByRole('tab', { name: 'Activity Suggestion' }).click();
+  await expect(page.getByRole('heading', { name: 'Read indoors' })).toBeVisible();
 });
 
 test('a late AI result cannot replace the newly selected city', async ({ page }) => {

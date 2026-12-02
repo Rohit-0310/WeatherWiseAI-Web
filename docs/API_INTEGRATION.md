@@ -8,7 +8,7 @@ The browser Axios client defaults to `https://localhost:7008/api/v1`. Set `NEXT_
 | GET `/Weather/astronomy` | Coordinates. Uses the backend's default date. Reads the envelope data |
 | GET `/Location/search` | Query and count 5. UI waits 500 ms and requires at least 3 characters. Reads an array from envelope data |
 | GET `/Location/reverse` | Coordinates from browser geolocation. Reads a location from envelope data |
-| POST `/AiSummary` | JSON strings `location`, `temperature`, `condition`, `humidity`, `wind`, `uvIndex`. Reads the plain `summary`, `clothing`, `activity` object |
+| POST `/AiSummary` | JSON strings `location`, `temperature`, `condition`, `humidity`, `wind`, `uvIndex`. Also sends `feelsLike` and numeric European `aqi` when available. Reads the three prose fields and optional structured `details` for garment and activity reasons, tips and timing. |
 
 GET envelopes contain `data`, `success`, `errors` (string array) and nullable `meta`. AI provider errors are HTTP 400 with nested `error`. Invalid model binding and handled backend exceptions can use the envelope instead. Axios logs and rethrows HTTP/network errors. AI generation catches errors and shows a retryable message. Hourly and daily panels distinguish loading, empty data and errors with retry. There is no shared structured error parser.
 
