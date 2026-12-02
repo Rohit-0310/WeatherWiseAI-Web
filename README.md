@@ -24,7 +24,7 @@ The browser calls the API directly over HTTPS. The API handles the upstream prov
 
 ## Screenshots
 
-These dashboard captures follow one city from current conditions through the forecast to generated advice. Select a capture to read it at full size.
+These v1.0.0 pre-release captures follow one city from current conditions through the forecast to generated advice. The current Analyst uses separate clothing and activity tabs.
 
 | Current weather and astronomy | Hourly and daily forecasts | AI weather, clothing and activity suggestions |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ Next.js 16 App Router and React 19 compose the screens in TypeScript. Feature se
 | `tests/` | AQI unit tests and desktop/mobile Playwright tests |
 | `docs/` | Architecture, design system, API integration and contributor guides |
 
-Trace [a city selection through the hourly forecast](docs/ARCHITECTURE.md#from-city-selection-to-an-hourly-forecast) or [AI generation through the three suggestion cards](docs/ARCHITECTURE.md#from-generate-to-three-suggestion-cards).
+Trace [a city selection through the hourly forecast](docs/ARCHITECTURE.md#from-city-selection-to-an-hourly-forecast) or [AI generation through the recommendation tabs](docs/ARCHITECTURE.md#from-generate-to-recommendation-tabs).
 
 ## Testing
 
